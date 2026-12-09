@@ -884,9 +884,9 @@ const VIDEOS = [
     youtube: '', src: '', poster: 'https://satyaminternationalschool.com/images/republic-day.jpeg', duration: '' },
 ];
 
-/* Enquiries are saved on your server by save-enquiry.php (Excel-ready CSV in /data).
-   Leave empty to fall back to sending enquiries on WhatsApp only. */
-const SHEET_URL = 'save-enquiry.php';
+/* Enquiries go to the Google Sheet via the Apps Script web app (enquiry-backend.gs).
+   Paste the Web app URL (ends with /exec). Leave '' to send enquiries on WhatsApp only. */
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwkNW1uK9CLcLYkLhU4CwQJmbJAMLo67-1YFmHfrmduJjaf3uW-VjiMcJL6cZXnPawk/exec';
 
 const REELS = [
   // 'https://www.instagram.com/reel/XXXXXXXXXXX/',
@@ -1070,7 +1070,7 @@ const REELS = [
     if (val('website')) return showDone('Thank you!', "We've received your enquiry.");
 
     // No sheet configured → original WhatsApp flow
-    if (!SHEET_URL) {
+    if (!SHEET_URL || SHEET_URL.startsWith('PASTE')) {
       window.open(waLink(), '_blank');
       return showDone('Almost there!', 'WhatsApp has opened with your enquiry — just tap Send. Our team will call you shortly.');
     }
